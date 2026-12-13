@@ -1,0 +1,70 @@
+:root{--bg:#f5f6f1;--card:#fff;--ink:#1d2320;--mute:#68716b;--line:#dfe3da;--acc:#c62f1f;--acc-ink:#fff;--gold:#f2b01e;--ok:#1f7a4d}
+@media (prefers-color-scheme:dark){:root{--bg:#161a17;--card:#202622;--ink:#eef1ec;--mute:#9aa49d;--line:#333b36;--acc:#e8553f;--ok:#4cc08a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:120px}
+h1,h2{margin:0}
+header{max-width:760px;margin:0 auto;padding:16px 16px 8px}
+h1{font-size:26px}
+h2{font-size:20px;margin:22px 0 10px}
+main{max-width:760px;margin:0 auto;padding:0 16px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* menu de abas (links entre as páginas) */
+nav{display:flex;gap:6px;padding:0 16px 12px;max-width:760px;margin:0 auto}
+nav a{flex:1;padding:12px;text-align:center;text-decoration:none;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px}
+nav a[aria-current="page"]{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+
+/* cardápio */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit;cursor:pointer;font:inherit}
+.item:active{transform:scale(.98)}
+.ph{aspect-ratio:4/3;background:var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:34px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.item .t{padding:10px 12px 12px}
+.item b{display:block;font-weight:600}
+.price{color:var(--acc);font-weight:700}
+.empty{color:var(--mute);padding:16px;border:2px dashed var(--line);border-radius:12px;text-align:center}
+
+/* linhas de lista */
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.row .n{flex:1;min-width:0}
+.row .n b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .n small{color:var(--mute)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button,.sm{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px system-ui;cursor:pointer}
+.sm{width:auto;padding:0 12px;font:600 14px system-ui}
+.sm.del{color:var(--acc)}
+.thumb{width:48px;height:48px;border-radius:10px;overflow:hidden;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+
+/* formulário */
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input[type=text],input[type=number]{padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px system-ui;width:100%}
+input[type=file]{font-size:14px}
+
+/* botões */
+.btn{display:inline-block;text-align:center;text-decoration:none;padding:14px 18px;border-radius:12px;border:0;font:600 17px system-ui;cursor:pointer;color:var(--acc-ink);background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* barra de total fixa no rodapé */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.bar div{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .tot{flex:1}
+.bar .tot small{display:block;color:var(--mute);font-size:13px}
+.bar .tot strong{font-size:24px}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:12px;border-radius:12px;background:var(--card);border:2px solid var(--acc)}
+
+/* resumo */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px}
+.sum .l{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.sum .l:last-child{border:0}
+.sum .l .q{font-weight:700;min-width:34px}
+.sum .l .d{flex:1}
+.sum .l .d small{color:var(--mute);display:block}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0}
+.total strong{font-size:38px;color:var(--acc)}
+.acoes{display:grid;gap:10px}
+.hide{display:none}

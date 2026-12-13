@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itens</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Pedidos</h1></header>
+<nav>
+  <a href="index.html" aria-current="page">Itens</a>
+  <a href="pedido.html">Pedido</a>
+</nav>
+<main>
+  <h2 id="formTitulo">Novo item</h2>
+  <form id="f">
+    <label>Nome<input type="text" id="nome" required maxlength="60" placeholder="Ex.: Pastel de carne"></label>
+    <label>Preço (R$)<input type="number" id="preco" required min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+    <label>Foto (opcional)<input type="file" id="foto" accept="image/*"></label>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit" id="salvar">Adicionar item</button>
+      <button class="btn ghost hide" type="button" id="cancelarEdicao">Cancelar edição</button>
+    </div>
+  </form>
+
+  <h2>Itens cadastrados</h2>
+  <div id="lista"></div>
+</main>
+<script src="dados.js"></script>
+<script src="itens.js"></script>
+</body>
+</html>
